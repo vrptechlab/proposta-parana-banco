@@ -1,0 +1,3322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Proposta Comercial · Paraná Banco S.A. · Vidal Ribeiro Ponçano</title>
+<meta name="description" content="Proposta de prestação de serviços jurídicos — centralização da carteira administrativa PROCON em âmbito nacional." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@200..800&family=Mona+Sans:wght@200..900&family=Plus+Jakarta+Sans:wght@200..800&family=JetBrains+Mono:wght@300;400;500&family=Italiana&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+<style>
+:root {
+  --bg: #f5f5f3;
+  --bg-warm: #ebebe8;
+  --bg-dim: #d8d8d4;
+  --text: #000000;
+  --text-soft: rgba(0, 0, 0, 0.65);
+  --text-mute: rgba(0, 0, 0, 0.32);
+  --line: rgba(0, 0, 0, 0.12);
+  --line-strong: rgba(0, 0, 0, 0.28);
+  --gold: #4763F5;
+  --gold-2: #6B83F7;
+  --gold-bright: #3DCD78;
+  --gold-soft: rgba(71, 99, 245, 0.45);
+  --dark: #050505;
+  --dark-warm: #0a0d18;
+  --dark-mid: #0e1224;
+  --cyan-neon: #3DCD78;
+  --violet-neon: #6B83F7;
+
+  --t-impact: clamp(58px, 6.8vw, 140px);
+  --t-display: clamp(34px, 3.6vw, 60px);
+  --t-h1: clamp(30px, 3.2vw, 54px);
+  --t-h2: clamp(24px, 2.4vw, 42px);
+  --t-h3: clamp(22px, 2vw, 32px);
+  --t-body-lg: clamp(17px, 1.25vw, 20px);
+  --t-body: 16px;
+  --t-small: 13px;
+  --t-eyebrow: 11px;
+
+  --font-display: 'Plus Jakarta Sans', 'Mona Sans', -apple-system, sans-serif;
+  --font-sans: 'Inter', 'Mona Sans', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-serif: 'Cormorant Garamond', 'Italiana', 'Fraunces', serif;
+
+  --ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-back: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  --pad: 5vw;
+  --maxw: 1280px;
+
+  /* Pebble recuo — atualizados via JS por seção */
+  --hero-corner: 0px;
+  --hero-inset: 0px;
+  --tech-corner: 0px;
+  --tech-inset: 0px;
+  --sec-corner: 0px;
+  --sec-inset: 0px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+body { overflow-x: hidden; background: #0a0a0a; }
+@media (hover: hover) and (pointer: fine) {
+  html.has-cursor, html.has-cursor * { cursor: none !important; }
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+::selection { background: var(--gold); color: var(--dark); }
+
+/* ============================================================
+   FIXED OVERLAYS
+============================================================ */
+.grain {
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 9000;
+  opacity: 0.06; mix-blend-mode: multiply;
+}
+.grain svg { width: 100%; height: 100%; }
+
+.dot-noise {
+  position: fixed; inset: 0;
+  z-index: 1; pointer-events: none;
+  opacity: 0.4; mix-blend-mode: multiply;
+}
+.dot-noise svg { width: 100%; height: 100%; }
+.dot-noise circle { fill: var(--gold); }
+.dot-noise .small { animation: dotBlink 4s ease-in-out infinite; }
+@keyframes dotBlink {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+.cosmic-art {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1;
+  color: var(--gold);
+  opacity: 0.32;
+}
+.cosmic-art svg { width: 100%; height: 100%; overflow: visible; }
+.cosmic-art.is-right {
+  top: 50%; right: -10%;
+  transform: translateY(-50%);
+  width: min(95vh, 1100px); height: min(95vh, 1100px);
+}
+.cosmic-art.is-left {
+  top: 80%; left: -12%;
+  transform: translateY(-50%);
+  width: min(70vh, 800px); height: min(70vh, 800px);
+  opacity: 0.18;
+}
+.cosmic-art [data-layer] { transform-origin: center; transform-box: view-box; will-change: transform; }
+.cosmic-art [data-layer="1"]  { animation: cosmicSpin 90s linear infinite; }
+.cosmic-art [data-layer="2"]  { animation: cosmicSpin 130s linear infinite reverse; }
+.cosmic-art [data-layer="3"]  { animation: cosmicSpin 60s linear infinite; }
+.cosmic-art [data-layer="4"]  { animation: cosmicSpin 200s linear infinite reverse; }
+.cosmic-art [data-layer="5"]  { animation: cosmicSpin 40s linear infinite; }
+@keyframes cosmicSpin { to { transform: rotate(360deg); } }
+.cosmic-art .ring { fill: none; stroke: currentColor; }
+.cosmic-art .ring-thin { stroke-width: 0.5; }
+.cosmic-art .ring-med  { stroke-width: 0.9; }
+.cosmic-art .ring-bold { stroke-width: 1.4; }
+.cosmic-art .ring-dashed { stroke-dasharray: 2 8; }
+.cosmic-art .ring-dotted { stroke-dasharray: 0.5 4; stroke-linecap: round; }
+.cosmic-art .ring-tick { stroke-dasharray: 8 12; }
+.cosmic-art .planet {
+  fill: var(--gold);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: planetPulse 3s ease-in-out infinite;
+}
+@keyframes planetPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.4; transform: scale(0.5); }
+}
+.cosmic-art .tick { stroke: currentColor; stroke-width: 0.6; opacity: 0.5; }
+.cosmic-art .label-mono {
+  fill: currentColor; font-family: var(--font-mono);
+  font-size: 12px; letter-spacing: 2; opacity: 0.65;
+}
+
+/* CROSSHAIR */
+.crosshair {
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 1;
+  opacity: 0.14; mix-blend-mode: multiply;
+}
+.crosshair svg { width: 100%; height: 100%; }
+.crosshair line { stroke: var(--gold); stroke-width: 0.5; stroke-dasharray: 1 10; }
+.crosshair text {
+  fill: var(--gold); font-family: var(--font-mono);
+  font-size: 9px; letter-spacing: 2;
+}
+
+/* CUSTOM CURSOR */
+.cursor { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; mix-blend-mode: difference; }
+.cursor-dot { position: absolute; width: 6px; height: 6px; margin: -3px 0 0 -3px; background: #fff; border-radius: 50%; transition: transform 0.25s var(--ease-back); }
+.cursor-ring { position: absolute; width: 36px; height: 36px; margin: -18px 0 0 -18px; border: 1px solid rgba(255,255,255,0.5); border-radius: 50%; transition: transform 0.4s var(--ease-back), border-color 0.3s; }
+html.cursor-hover .cursor-dot { transform: translate(var(--mx,0), var(--my,0)) scale(0); }
+html.cursor-hover .cursor-ring { transform: translate(var(--mx,0), var(--my,0)) scale(1.8); border-color: rgba(255,255,255,0.9); }
+
+/* NAV PROGRESS BAR */
+.nav-progress {
+  position: fixed; top: 0; left: 0;
+  height: 2px; background: var(--gold);
+  width: 0%; z-index: 250;
+  transform-origin: left center;
+  box-shadow: 0 0 8px var(--gold);
+}
+
+/* ============================================================
+   NAV
+============================================================ */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  padding: 6px var(--pad);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  color: #fff;
+}
+.nav.is-scrolled {
+  mix-blend-mode: normal;
+  background: rgba(245, 245, 243, 0.45);
+  backdrop-filter: blur(32px) saturate(160%);
+  -webkit-backdrop-filter: blur(32px) saturate(160%);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 18px;
+  color: var(--text);
+  top: 0;
+  left: 0;
+  right: 0;
+  border-radius: 0 0 18px 18px;
+}
+
+/* Logos no nav — escondidas até user sair do hero */
+.nav-logos {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(-8px);
+}
+.nav.is-scrolled .nav-logos {
+  opacity: 1;
+  transform: translateY(0);
+}
+.nav-logo {
+  width: auto;
+  max-width: none;
+  display: block;
+  object-fit: contain;
+}
+.nav-logo-vrp {
+  height: 54px;
+}
+.nav-logo-pb {
+  height: 26px;
+}
+.nav-divider {
+  display: block;
+  width: 1px;
+  height: 30px;
+  background: rgba(0, 0, 0, 0.18);
+}
+.nav-tag {
+  pointer-events: auto;
+  font-family: var(--font-mono);
+  font-size: var(--t-eyebrow);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  display: flex; align-items: center; gap: 10px;
+}
+.nav-tag .led {
+  width: 7px; height: 7px;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--gold);
+  animation: ledBlink 1.6s ease-in-out infinite;
+}
+@keyframes ledBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* ============================================================
+   TOC — Table of Contents (sumário lateral fixo)
+============================================================ */
+.toc-trigger {
+  position: fixed;
+  top: 50%;
+  right: 22px;
+  transform: translateY(-50%);
+  z-index: 210;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 10px;
+  background: rgba(0, 0, 0, 0.04);
+  backdrop-filter: blur(8px) saturate(140%);
+  -webkit-backdrop-filter: blur(8px) saturate(140%);
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  pointer-events: auto;
+  transition: background 0.4s, transform 0.5s var(--ease-out), opacity 0.4s;
+  opacity: 0;
+}
+body.toc-ready .toc-trigger { opacity: 1; }
+.toc-trigger .toc-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--text-mute);
+  transition: background 0.35s, transform 0.35s var(--ease-back), width 0.35s var(--ease-back), height 0.35s var(--ease-back);
+  cursor: pointer;
+  position: relative;
+}
+.toc-trigger .toc-dot::after {
+  content: attr(data-label);
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%) translateX(8px);
+  background: var(--dark);
+  color: #fff;
+  padding: 6px 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-radius: 3px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+}
+.toc-trigger .toc-dot:hover::after {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+.toc-trigger .toc-dot.is-active {
+  background: var(--gold);
+  width: 22px;
+  border-radius: 4px;
+  box-shadow: 0 0 8px var(--gold-soft);
+}
+.toc-trigger .toc-dot:hover { background: var(--text); }
+.toc-trigger.is-dark { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.12); }
+.toc-trigger.is-dark .toc-dot { background: rgba(255,255,255,0.3); }
+.toc-trigger.is-dark .toc-dot.is-active { background: var(--gold-bright); }
+.toc-trigger.is-dark .toc-dot:hover { background: #fff; }
+
+/* TOC PANEL — expandido (modal-like) ao clicar */
+.toc-panel {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 5, 5, 0.92);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  z-index: 9500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s var(--ease-out), visibility 0.6s;
+}
+.toc-panel.is-open { opacity: 1; visibility: visible; }
+.toc-panel-inner {
+  width: min(720px, 88vw);
+  max-height: 84vh;
+  overflow-y: auto;
+  color: #fff;
+  padding: 32px 0;
+}
+.toc-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 28px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+.toc-panel-head .lbl {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+.toc-panel-head .ttl {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 26px;
+  color: rgba(255,255,255,0.8);
+}
+.toc-close {
+  position: absolute;
+  top: 28px; right: 28px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.18);
+  color: #fff;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+}
+.toc-close:hover { background: rgba(255,255,255,0.12); transform: rotate(90deg); }
+.toc-close svg { width: 14px; height: 14px; }
+
+.toc-list { list-style: none; counter-reset: tocItem; }
+.toc-list li {
+  position: relative;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  transition: padding-left 0.4s var(--ease-out), border-color 0.4s;
+}
+.toc-list li a {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(20px, 2.4vw, 30px);
+  letter-spacing: -0.015em;
+  color: rgba(255,255,255,0.5);
+  transition: color 0.3s, letter-spacing 0.4s;
+}
+.toc-list li a .toc-no {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  font-weight: 400;
+  min-width: 36px;
+}
+.toc-list li a .toc-title { flex: 1; }
+.toc-list li a .toc-arrow {
+  font-size: 18px;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: opacity 0.4s, transform 0.4s;
+  color: var(--gold-bright);
+}
+.toc-list li:hover { padding-left: 14px; border-color: var(--gold); }
+.toc-list li:hover a { color: #fff; letter-spacing: 0; }
+.toc-list li:hover .toc-arrow { opacity: 1; transform: translateX(0); }
+
+@media (max-width: 720px) {
+  .toc-trigger { right: 10px; padding: 10px 8px; }
+}
+
+/* ============================================================
+   SECTIONS — wrappers e pebble recuo
+============================================================ */
+section { position: relative; z-index: 2; }
+.section {
+  padding: 9vh var(--pad);
+  position: relative;
+  z-index: 2;
+  background: var(--bg);
+}
+.section-inner { max-width: var(--maxw); margin: 0 auto; position: relative; z-index: 3; }
+.section.is-dark { background: var(--dark); color: #fff; }
+.section.is-dark .text-soft { color: rgba(255,255,255,0.7); }
+.section.is-warm { background: var(--bg-warm); }
+/* Respiração antes da entrada da seção dark de Tecnologia */
+#sec-escopo { padding-bottom: 26vh; }
+
+/* PEBBLE WRAPS — recuo entre seções, cantos inferiores arredondados */
+.pebble {
+  position: relative;
+  border-radius: 0 0 var(--sec-corner, 0px) var(--sec-corner, 0px);
+  margin-inline: var(--sec-inset, 0px);
+  overflow: hidden;
+  z-index: 5;
+  will-change: border-radius, margin-inline;
+}
+.pebble + .pebble { margin-top: 0; }
+
+.chapter-no {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: var(--t-eyebrow);
+  color: var(--text-mute);
+  letter-spacing: 0.4em;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  background: rgba(255,255,255,0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.chapter-no::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 8px var(--gold-soft);
+}
+.section.is-dark .chapter-no {
+  color: rgba(255,255,255,0.55);
+  border-color: rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.04);
+}
+
+.section-eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--t-eyebrow);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+  margin-bottom: 18px;
+  display: flex; align-items: center; gap: 14px;
+}
+.section-eyebrow::before {
+  content: ''; width: 28px; height: 1px; background: var(--gold);
+}
+.section.is-dark .section-eyebrow { color: rgba(255,255,255,0.55); }
+
+.section-title {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: var(--t-h1);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+  max-width: 22ch;
+}
+.section-title em {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  color: var(--gold);
+}
+.section.is-dark .section-title em { color: var(--gold-bright); }
+
+.section-lead {
+  font-size: var(--t-body-lg);
+  line-height: 1.55;
+  color: var(--text-soft);
+  max-width: 62ch;
+  margin-bottom: 48px;
+}
+.section.is-dark .section-lead { color: rgba(255,255,255,0.72); }
+
+/* REVEAL ON SCROLL */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 1.1s var(--ease-out), transform 1.1s var(--ease-out);
+}
+[data-reveal].is-in { opacity: 1; transform: none; }
+[data-reveal-stagger] > * {
+  opacity: 0;
+  transform: translateY(28px);
+}
+[data-reveal-stagger].is-in > * {
+  animation: revealUp 1s var(--ease-out) forwards;
+}
+[data-reveal-stagger].is-in > *:nth-child(1) { animation-delay: 0.05s; }
+[data-reveal-stagger].is-in > *:nth-child(2) { animation-delay: 0.15s; }
+[data-reveal-stagger].is-in > *:nth-child(3) { animation-delay: 0.25s; }
+[data-reveal-stagger].is-in > *:nth-child(4) { animation-delay: 0.35s; }
+[data-reveal-stagger].is-in > *:nth-child(5) { animation-delay: 0.45s; }
+[data-reveal-stagger].is-in > *:nth-child(6) { animation-delay: 0.55s; }
+[data-reveal-stagger].is-in > *:nth-child(7) { animation-delay: 0.65s; }
+@keyframes revealUp { to { opacity: 1; transform: none; } }
+
+/* REVEAL word-by-word for hero title — inline-block keeps natural line flow */
+.split-line {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  line-height: inherit;
+}
+.split-line .split-inner {
+  display: inline-block;
+  transform: translateY(110%);
+  transition: transform 1.2s var(--ease-out);
+  transition-delay: var(--d, 0s);
+  will-change: transform;
+}
+.split-line.is-in .split-inner { transform: translateY(0); }
+
+/* ============================================================
+   HERO
+============================================================ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  padding: 0 var(--pad);
+  z-index: 5;
+  overflow: hidden;
+  border-radius: 0 0 var(--hero-corner, 0px) var(--hero-corner, 0px);
+  margin-inline: var(--hero-inset, 0px);
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(184,153,104,0.08), transparent 50%),
+    radial-gradient(circle at 20% 80%, rgba(0,0,0,0.03), transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+.hero-meta-top, .hero-meta-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 28px 0;
+  font-family: var(--font-mono);
+  font-size: var(--t-eyebrow);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+  position: relative;
+  z-index: 4;
+}
+.hero-meta-top { padding-top: 48px; padding-bottom: 14px; position: relative; }
+.hero-meta-top .left { position: relative; min-height: 16px; }
+.hero-meta-top .meta-logo {
+  position: absolute;
+  top: -20px;
+  left: 0;
+  height: 160px;
+  width: 160px;
+  max-width: none;
+  object-fit: contain;
+  display: block;
+  z-index: 5;
+}
+.hero-meta-top .right { display: flex; gap: 18px; align-items: center; }
+.hero-meta-top .gold-dash {
+  width: 26px; height: 1px; background: var(--gold);
+}
+.hero-center {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 60px;
+  align-items: center;
+  position: relative;
+  z-index: 4;
+  padding: 18px 0;
+}
+@media (max-width: 980px) {
+  .hero-center { grid-template-columns: 1fr; }
+  .hero-logos { margin: 24px auto 0; }
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--t-eyebrow);
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+  margin-bottom: 28px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 28px; height: 1px;
+  background: var(--gold);
+  display: inline-block;
+}
+.hero-headline {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: var(--t-display);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin-bottom: 36px;
+  max-width: 18ch;
+}
+.hero-headline em {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  color: var(--gold);
+}
+.hero-sub {
+  font-size: var(--t-body-lg);
+  color: var(--text-soft);
+  max-width: 56ch;
+  line-height: 1.55;
+  margin-bottom: 48px;
+}
+
+.hero-recipient {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 80px;
+  row-gap: 18px;
+  align-items: start;
+  padding: 32px 0;
+  border-top: 1px dashed var(--line-strong);
+  border-bottom: 1px dashed var(--line-strong);
+  max-width: 720px;
+}
+.hero-recipient dt {
+  font-family: var(--font-mono);
+  font-size: var(--t-eyebrow);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+.hero-recipient dd {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+}
+.hero-recipient dd .small {
+  display: block; font-size: 15px; font-weight: 400;
+  color: var(--text-soft); margin-top: 4px;
+  font-family: var(--font-sans); letter-spacing: 0;
+}
+
+/* Bloco de logos no hero (VRP + Paraná Banco lado a lado) */
+.hero-logos {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 24px 0;
+}
+.logo-block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 180px;
+}
+.logo-block img {
+  max-width: 100%;
+  max-height: 100%;
+  height: auto;
+  width: auto;
+  display: block;
+}
+.logo-vrp img {
+  max-height: 180px;
+}
+.logo-pb {
+  align-items: flex-start;
+  padding-top: 42px;
+}
+.logo-pb img {
+  max-height: 92px;
+}
+.logo-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+}
+.logo-divider .div-bar {
+  display: block;
+  width: 1px;
+  height: 88px;
+  background: var(--line-strong);
+}
+
+/* MARQUEE strip */
+.hero-marquee {
+  position: relative;
+  overflow: hidden;
+  margin: 60px calc(var(--pad) * -1) 0;
+  padding: 20px 0;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+  z-index: 4;
+  background: var(--bg);
+}
+.marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  gap: 4vw;
+  animation: marqueeRoll 38s linear infinite;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(38px, 5.8vw, 96px);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--text);
+}
+.marquee-track .dot {
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 400;
+}
+@keyframes marqueeRoll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ============================================================
+   EXECUTIVE SUMMARY
+============================================================ */
+.thesis {
+  position: relative;
+  padding: 44px 48px;
+  margin: 0 0 80px;
+  background: linear-gradient(135deg, var(--bg-warm) 0%, #fff 100%);
+  border: 1px solid var(--line);
+  max-width: 90ch;
+  box-shadow: 0 1px 0 var(--text), 0 30px 60px -30px rgba(0,0,0,0.18);
+}
+.thesis::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px; height: 100%;
+  background: linear-gradient(180deg, var(--gold) 0%, transparent 100%);
+}
+.thesis-label {
+  font-family: var(--font-mono);
+  font-size: var(--t-eyebrow);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-bottom: 14px;
+  display: inline-flex; align-items: center; gap: 10px;
+}
+.thesis-label::before {
+  content: ''; width: 8px; height: 8px; background: var(--gold); border-radius: 50%;
+  box-shadow: 0 0 8px var(--gold-soft);
+}
+.thesis-text {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 1.6vw, 26px);
+  line-height: 1.42;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+}
+
+.differentials {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+.diff-card {
+  position: relative;
+  padding: 38px 32px 32px;
+  background: rgba(255,255,255,0.5);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--line);
+  transition: transform 0.55s var(--ease-out), background 0.5s, border-color 0.4s, box-shadow 0.5s;
+  overflow: hidden;
+}
+.diff-card:hover {
+  transform: translateY(-6px);
+  background: #fff;
+  border-color: var(--gold);
+  box-shadow: 0 30px 50px -25px rgba(0,0,0,0.15);
+}
+.diff-card::after {
+  content: '';
+  position: absolute; left: 0; bottom: 0;
+  width: 0; height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+  transition: width 0.55s var(--ease-out);
+}
+.diff-card:hover::after { width: 100%; }
+.diff-num {
+  position: absolute;
+  top: 24px; right: 28px;
+  font-family: var(--font-mono);
+  font-size: var(--t-eyebrow);
+  letter-spacing: 0.3em;
+  color: var(--text-mute);
+}
+.diff-icon {
+  width: 48px; height: 48px;
+  margin-bottom: 22px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--text);
+  border-radius: 50%;
+  background: var(--bg-warm);
+  transition: background 0.4s, transform 0.5s var(--ease-out);
+}
+.diff-card:hover .diff-icon {
+  background: var(--text); color: var(--bg);
+  transform: rotate(-12deg) scale(1.08);
+}
+.diff-icon svg { width: 22px; height: 22px; }
+.diff-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.diff-desc {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-soft);
+}
+
+/* Stats — counter row */
+.exec-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin: 0 0 80px;
+  border-top: 1px solid var(--text);
+  border-bottom: 1px solid var(--text);
+}
+.exec-stat {
+  padding: 36px 24px;
+  border-right: 1px solid var(--line);
+}
+.exec-stat:last-child { border-right: none; }
+.exec-stat .stat-num {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(40px, 4.5vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+.exec-stat .stat-num sup {
+  font-size: 0.4em;
+  vertical-align: super;
+  color: var(--gold);
+  margin-left: 2px;
+  font-weight: 500;
+}
+.exec-stat .stat-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  line-height: 1.4;
+}
+@media (max-width: 780px) {
+  .differentials { grid-template-columns: 1fr; }
+  .exec-stats { grid-template-columns: 1fr 1fr; }
+  .exec-stat { border-bottom: 1px solid var(--line); }
+}
+
+/* ============================================================
+   OFFICE
+============================================================ */
+.office-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+@media (max-width: 980px) {
+  .office-grid { grid-template-columns: 1fr; gap: 50px; }
+}
+
+.area-list { list-style: none; }
+.area-list li {
+  position: relative;
+  padding: 22px 0 22px 0;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 24px;
+  align-items: baseline;
+  transition: padding-left 0.4s var(--ease-out), border-color 0.4s;
+}
+.area-list li:hover {
+  padding-left: 16px;
+  border-color: var(--gold);
+}
+.area-list li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 0; height: 2px;
+  background: var(--gold);
+  transition: width 0.4s var(--ease-out);
+}
+.area-list li:hover::before { width: 10px; }
+.area-list li .area-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+}
+.area-list li .area-desc {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-soft);
+}
+
+.sedes-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.sedes-table th, .sedes-table td {
+  text-align: left;
+  padding: 20px 16px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.sedes-table thead th {
+  font-family: var(--font-mono);
+  font-size: var(--t-eyebrow);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+  border-bottom-color: var(--text);
+  font-weight: 400;
+}
+.sedes-table tbody td:first-child {
+  font-family: var(--font-display);
+  font-weight: 600;
+  white-space: nowrap;
+  letter-spacing: -0.005em;
+}
+.sedes-table tbody tr:hover { background: rgba(0,0,0,0.025); }
+
+/* ============================================================
+   CONTEXTO REGULATÓRIO
+============================================================ */
+.ornate-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  max-width: 90ch;
+}
+.ornate-list li {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 28px;
+  align-items: baseline;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+  transition: padding-left 0.4s var(--ease-out);
+}
+.ornate-list li:hover { padding-left: 16px; }
+.ornate-list li:last-child { border-bottom: none; }
+.ornate-list .o-num {
+  font-family: var(--font-mono);
+  font-size: var(--t-eyebrow);
+  letter-spacing: 0.3em;
+  color: var(--gold);
+}
+.ornate-list .o-content {
+  font-size: var(--t-body-lg);
+  line-height: 1.5;
+}
+.ornate-list .o-content strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  display: block;
+  margin-bottom: 6px;
+}
+.ornate-list .o-content span {
+  color: var(--text-soft);
+  font-size: 15px;
+}
+
+.callout {
+  margin-top: 64px;
+  padding: 44px 48px;
+  background: var(--dark);
+  color: var(--bg);
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(20px, 1.8vw, 28px);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  max-width: 90ch;
+  position: relative;
+  overflow: hidden;
+}
+.callout::before {
+  content: '';
+  position: absolute;
+  top: -50%; right: -20%;
+  width: 60%; height: 200%;
+  background: radial-gradient(circle, rgba(184,153,104,0.18), transparent 60%);
+  pointer-events: none;
+}
+.callout em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--gold-bright);
+}
+.callout strong {
+  font-weight: 600;
+  color: var(--gold-bright);
+}
+
+/* ============================================================
+   OBJETO + VOLUME
+============================================================ */
+.scope-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 60px;
+  align-items: stretch;
+}
+@media (max-width: 980px) { .scope-grid { grid-template-columns: 1fr; gap: 30px; } }
+.bullet-list { list-style: none; }
+.bullet-list li {
+  position: relative;
+  padding: 16px 0 16px 32px;
+  font-size: var(--t-body-lg);
+  line-height: 1.55;
+  border-bottom: 1px solid var(--line);
+}
+.bullet-list li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 24px;
+  width: 18px; height: 1px;
+  background: var(--gold);
+}
+.section.is-dark .bullet-list li { border-color: rgba(255,255,255,0.12); }
+.section.is-dark .bullet-list li::before { background: var(--gold-bright); }
+
+.volume-box {
+  position: relative;
+  padding: 40px;
+  background: var(--dark);
+  color: var(--bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  min-height: 320px;
+}
+.volume-box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(184,153,104,0.18), transparent 50%),
+    repeating-linear-gradient(0deg, transparent 0, transparent 30px, rgba(255,255,255,0.025) 30px, rgba(255,255,255,0.025) 31px);
+  pointer-events: none;
+}
+.volume-box .v-label {
+  font-family: var(--font-mono);
+  font-size: var(--t-eyebrow);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin-bottom: 18px;
+  position: relative; z-index: 2;
+  display: flex; align-items: center; gap: 10px;
+}
+.volume-box .v-label::before {
+  content: ''; width: 6px; height: 6px;
+  background: var(--gold-bright); border-radius: 50%;
+  box-shadow: 0 0 8px var(--gold);
+  animation: pulse 2s ease-in-out infinite;
+}
+.volume-box .v-value {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(56px, 6vw, 96px);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--gold-bright);
+  position: relative; z-index: 2;
+}
+.volume-box .v-unit {
+  font-size: 14px;
+  color: rgba(255,255,255,0.65);
+  margin-top: 20px;
+  letter-spacing: 0.05em;
+  position: relative; z-index: 2;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.3; transform: scale(0.7); }
+}
+
+/* ============================================================
+   ESCOPO BLOCKS
+============================================================ */
+.scope-blocks {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+.scope-block {
+  position: relative;
+  padding: 40px 44px;
+  background: rgba(255,255,255,0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--text);
+  transition: background 0.5s var(--ease-out), border-left-color 0.4s, transform 0.5s var(--ease-out);
+  overflow: hidden;
+}
+.scope-block::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 120px; height: 120px;
+  background: radial-gradient(circle at top right, rgba(184,153,104,0.12), transparent 70%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.scope-block:hover { background: #fff; border-left-color: var(--gold); transform: translateX(6px); }
+.scope-block:hover::before { opacity: 1; }
+.scope-block .sb-num {
+  font-family: var(--font-mono);
+  font-size: var(--t-eyebrow);
+  letter-spacing: 0.4em;
+  color: var(--text-mute);
+  margin-bottom: 12px;
+  display: block;
+}
+.scope-block h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(22px, 1.8vw, 28px);
+  letter-spacing: -0.015em;
+  margin-bottom: 22px;
+}
+.scope-block p {
+  font-size: 15px;
+  color: var(--text-soft);
+  margin-bottom: 18px;
+  line-height: 1.55;
+}
+.scope-block ul { list-style: none; }
+.scope-block ul li {
+  position: relative;
+  padding: 8px 0 8px 24px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.scope-block ul li::before {
+  content: '+'; position: absolute; left: 0; top: 7px;
+  color: var(--gold); font-family: var(--font-mono); font-size: 14px;
+}
+
+/* ============================================================
+   TECNOLOGIA — DARK + CUBO 3D
+============================================================ */
+.tech-wrap {
+  position: relative;
+  z-index: 6;
+  background: var(--bg);
+}
+.s-tech {
+  position: relative;
+  background: var(--dark);
+  color: #fff;
+  isolation: isolate;
+  overflow: clip;
+  border-radius: 0 0 var(--tech-corner, 0px) var(--tech-corner, 0px);
+  margin-inline: var(--tech-inset, 0px);
+  will-change: border-radius, margin-inline;
+}
+.tech-bg-canvas {
+  position: sticky;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100vh;
+  margin-bottom: -100vh;
+  z-index: 0;
+  opacity: 0.95;
+  pointer-events: none;
+}
+
+/* radial glow background */
+.tech-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 75% 30%, rgba(184,153,104,0.12), transparent 60%),
+    radial-gradient(ellipse at 15% 80%, rgba(34,221,238,0.06), transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+/* CRT scanlines */
+.tech-scan {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent 0, transparent 3px, rgba(255,255,255,0.012) 3px, rgba(255,255,255,0.012) 4px);
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: screen;
+}
+
+.tech-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 clamp(24px, 5vw, 80px);
+}
+
+.tech-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 18vh 0 4vh;
+  z-index: 2;
+  overflow: hidden;
+}
+.tech-stage-spacer {
+  height: 80vh;
+  width: 1px;
+  pointer-events: none;
+}
+
+.tech-head {
+  width: 56%;
+  margin: 0 0 3vh;
+  position: relative;
+  z-index: 4;
+  padding: 22px 28px;
+  background: rgba(8, 12, 22, 0.62);
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+}
+@media (max-width: 900px) { .tech-head { width: 100%; } }
+
+.tech-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  border-radius: 100px;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  font-family: var(--font-mono);
+  font-size: var(--t-eyebrow);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 24px;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.tech-pill::before {
+  content: '';
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--gold-bright);
+  animation: pulse 1.8s ease-in-out infinite;
+  box-shadow: 0 0 12px var(--gold-bright);
+}
+
+.tech-title {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: clamp(30px, 3.4vw, 58px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  color: #fff;
+}
+.tech-title em {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  color: var(--cyan-neon);
+}
+.tech-title strong {
+  font-weight: 700;
+  background: linear-gradient(90deg, #fff 0%, var(--gold-bright) 50%, #fff 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmerText 6s linear infinite;
+}
+@keyframes shimmerText { to { background-position: 200% 0; } }
+
+.tech-sub {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: clamp(15px, 1.05vw, 18px);
+  line-height: 1.6;
+  color: rgba(255,255,255,0.62);
+  max-width: 60ch;
+  margin: 0;
+}
+
+/* TECH PAIRS — sticky cross-fade */
+.tech-pairs {
+  position: relative;
+  width: 50%;
+  margin-bottom: 4vh;
+  z-index: 3;
+}
+.tech-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(20px, 2.5vw, 36px);
+  align-items: start;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease-out);
+  pointer-events: none;
+}
+.tech-pair.is-active { opacity: 1; pointer-events: auto; }
+.tech-pair.pair-2 { position: absolute; top: 0; left: 0; right: 0; }
+
+.tech-card {
+  position: relative;
+  padding: clamp(22px, 2.8vw, 36px) clamp(20px, 2.4vw, 32px);
+  border-top: 1px solid rgba(255,255,255,0.18);
+  display: flex;
+  flex-direction: column;
+  background: rgba(8, 12, 22, 0.62);
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  border-radius: 0 0 14px 14px;
+  transition: background 0.4s, border-color 0.4s;
+}
+.tech-card:hover { background: rgba(8, 12, 22, 0.75); border-top-color: var(--gold-bright); }
+.tech-card-num {
+  font-family: var(--font-mono);
+  font-size: var(--t-eyebrow);
+  letter-spacing: 0.3em;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 28px;
+}
+.tech-card-title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(28px, 2.6vw, 40px);
+  line-height: 1.1;
+  color: #fff;
+  margin: 0 0 18px;
+  letter-spacing: -0.01em;
+}
+.tech-card-title em {
+  font-style: italic;
+  color: var(--gold-bright);
+}
+.tech-card-desc {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.62);
+  margin: 0 0 18px;
+}
+.tech-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tech-tag {
+  padding: 6px 12px;
+  border-radius: 100px;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.1);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+}
+
+/* TECH STATEMENT after pairs */
+.tech-after {
+  position: relative;
+  z-index: 3;
+  padding: 8vh 0 12vh;
+}
+.tech-statement {
+  position: relative;
+  margin: 6vh 0;
+  padding: 80px 48px;
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 18px;
+  text-align: center;
+  background: rgba(8, 12, 22, 0.65);
+  backdrop-filter: blur(32px) saturate(140%);
+  -webkit-backdrop-filter: blur(32px) saturate(140%);
+}
+.tech-statement::before {
+  content: '⌬';
+  position: absolute;
+  top: -16px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--dark);
+  padding: 0 20px;
+  color: var(--gold);
+  font-size: 22px;
+}
+.tech-statement::after {
+  content: '⌬';
+  position: absolute;
+  bottom: -16px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--dark);
+  padding: 0 20px;
+  color: var(--gold);
+  font-size: 22px;
+}
+.tech-statement .ts-eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--t-eyebrow);
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin-bottom: 32px;
+}
+.tech-statement .ts-line {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(32px, 4.4vw, 72px);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  max-width: 24ch;
+  margin: 0 auto;
+  color: #fff;
+}
+.tech-statement .ts-line strong {
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--gold-bright) 0%, #fff 50%, var(--gold-bright) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmerText 6s linear infinite;
+}
+.tech-statement .ts-line em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--cyan-neon);
+}
+.tech-statement .ts-foot {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  margin-top: 60px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  flex-wrap: wrap;
+}
+
+.tech-routines {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin: 6vh 0;
+  position: relative;
+  z-index: 3;
+}
+.tech-routine {
+  padding: 32px 22px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.02);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: border-color 0.4s, background 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+  position: relative;
+  overflow: hidden;
+}
+.tech-routine::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 100%; height: 100%;
+  background: radial-gradient(circle, rgba(184,153,104,0.15), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.tech-routine:hover {
+  border-color: var(--gold-bright);
+  background: rgba(255,255,255,0.05);
+  transform: translateY(-4px);
+}
+.tech-routine:hover::before { opacity: 1; }
+.tech-routine .tr-icon {
+  width: 28px; height: 28px; margin-bottom: 18px;
+  color: var(--gold-bright);
+}
+.tech-routine h5 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  position: relative; z-index: 2;
+}
+.tech-routine p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(255,255,255,0.62);
+  position: relative; z-index: 2;
+}
+@media (max-width: 980px) { .tech-routines { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .tech-routines { grid-template-columns: 1fr; } }
+
+.tech-lgpd {
+  padding: 44px 48px;
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 6px 6px 0;
+  position: relative;
+  z-index: 3;
+}
+.tech-lgpd .tl-label {
+  font-family: var(--font-mono);
+  font-size: var(--t-eyebrow);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin-bottom: 14px;
+  display: flex; align-items: center; gap: 12px;
+}
+.tech-lgpd .tl-label::before {
+  content: ''; width: 22px; height: 1px; background: var(--gold);
+}
+.tech-lgpd p {
+  font-size: 16px;
+  line-height: 1.65;
+  color: rgba(255,255,255,0.82);
+}
+
+/* ============================================================
+   METODOLOGIA
+============================================================ */
+.flow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin: 40px 0 70px;
+  position: relative;
+}
+.flow::before {
+  content: '';
+  position: absolute;
+  top: 9px;
+  left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--text) 0%, var(--gold) 50%, var(--text) 100%);
+  opacity: 0.4;
+}
+.flow-step {
+  position: relative;
+  padding: 30px 18px 24px 0;
+}
+.flow-step::before {
+  content: '';
+  position: absolute;
+  top: 4px; left: 0;
+  width: 13px; height: 13px;
+  background: var(--bg);
+  border: 2px solid var(--text);
+  border-radius: 50%;
+  z-index: 2;
+}
+.flow-step:hover::before { background: var(--gold); border-color: var(--gold); }
+.flow-step .fs-num {
+  font-family: var(--font-mono);
+  font-size: var(--t-eyebrow);
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.flow-step .fs-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: -0.005em;
+  margin-bottom: 6px;
+}
+.flow-step .fs-desc {
+  font-size: 13px;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+@media (max-width: 1100px) { .flow { grid-template-columns: repeat(3, 1fr); } .flow::before { display: none; } }
+@media (max-width: 640px)  { .flow { grid-template-columns: 1fr 1fr; } }
+
+.governance-list { list-style: none; max-width: 70ch; }
+.governance-list li {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.governance-list li strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+}
+.governance-list li span {
+  color: var(--text-soft); font-size: 15px; line-height: 1.55;
+}
+
+/* ============================================================
+   SLA
+============================================================ */
+.sla-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 60px;
+}
+.sla-table th, .sla-table td {
+  padding: 22px 20px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-size: 15px;
+}
+.sla-table thead th {
+  font-family: var(--font-mono);
+  font-size: var(--t-eyebrow);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+  font-weight: 400;
+  border-bottom-color: var(--text);
+}
+.sla-table tbody td:first-child {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  font-size: 16px;
+}
+.sla-table tbody td:last-child {
+  text-align: right;
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--text);
+  font-weight: 500;
+}
+.sla-table tbody tr { transition: background 0.3s; }
+.sla-table tbody tr:hover { background: rgba(184,153,104,0.06); }
+@media (max-width: 640px) {
+  .sla-table tbody td:last-child { text-align: left; white-space: normal; }
+}
+
+.reports-list { list-style: none; max-width: 80ch; counter-reset: rep; }
+.reports-list li {
+  position: relative;
+  padding: 16px 0 16px 44px;
+  font-size: 16px;
+  line-height: 1.55;
+  border-bottom: 1px solid var(--line);
+}
+.reports-list li::before {
+  counter-increment: rep;
+  content: counter(rep, decimal-leading-zero);
+  position: absolute;
+  left: 0; top: 18px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+}
+
+/* ============================================================
+   ECONÔMICO
+============================================================ */
+.econ-principle {
+  padding: 48px;
+  background: linear-gradient(135deg, var(--bg-warm) 0%, #fff 100%);
+  border-top: 3px solid var(--text);
+  border-bottom: 3px solid var(--text);
+  margin-bottom: 60px;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(20px, 1.7vw, 26px);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  position: relative;
+}
+.econ-principle .ep-label {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--t-eyebrow);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+  margin-bottom: 18px;
+  font-weight: 400;
+}
+.econ-principle strong { font-weight: 700; }
+.econ-principle em { font-family: var(--font-serif); font-style: italic; color: var(--gold); }
+
+.econ-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 30px;
+  font-size: 15px;
+}
+.econ-table th, .econ-table td {
+  padding: 20px 18px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.econ-table thead th {
+  font-family: var(--font-mono);
+  font-size: var(--t-eyebrow);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+  font-weight: 400;
+  border-bottom-color: var(--text);
+}
+.econ-table tbody td:first-child {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.econ-table tbody tr:last-child td {
+  border-bottom: 1px solid var(--text);
+  background: rgba(184,153,104,0.06);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.fees {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 40px 0;
+}
+.fees th, .fees td {
+  padding: 30px 28px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.fees thead th {
+  background: var(--dark);
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: var(--t-eyebrow);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+.fees tbody td:first-child {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 16px;
+}
+.fees tbody td:last-child {
+  text-align: right;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(22px, 1.8vw, 30px);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.fees tbody tr:nth-child(4) td {
+  background: linear-gradient(90deg, var(--bg-warm) 0%, rgba(184,153,104,0.12) 100%);
+  border-bottom-color: var(--text);
+}
+.fees tbody tr { transition: background 0.3s; }
+.fees tbody tr:hover { background: rgba(0,0,0,0.04); }
+
+/* ============================================================
+   DUAL BLOCKS + TRANSITION STEPS
+============================================================ */
+.dual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 60px;
+}
+@media (max-width: 880px) { .dual { grid-template-columns: 1fr; } }
+.dual-block {
+  padding: 44px 40px;
+  background: rgba(255,255,255,0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--text);
+  position: relative;
+}
+.dual-block h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.dual-block h4::before {
+  content: '';
+  width: 24px; height: 1px; background: var(--gold);
+}
+.dual-block p { font-size: 15px; line-height: 1.65; margin-bottom: 14px; color: var(--text-soft); }
+.dual-block p strong { color: var(--text); font-weight: 600; }
+.dual-block ul { list-style: none; }
+.dual-block ul li {
+  position: relative;
+  padding: 8px 0 8px 22px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+.dual-block ul li::before {
+  content: '+'; position: absolute; left: 0; top: 8px;
+  color: var(--gold); font-family: var(--font-mono); font-size: 13px;
+}
+
+.transition-steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
+  margin-top: 30px;
+}
+.transition-step {
+  padding: 26px 22px;
+  background: var(--bg-warm);
+  border-top: 2px solid var(--text);
+  transition: background 0.4s, border-top-color 0.4s, transform 0.4s var(--ease-out);
+}
+.transition-step:hover { background: #fff; border-top-color: var(--gold); transform: translateY(-4px); }
+.transition-step .ts-num {
+  font-family: var(--font-mono);
+  font-size: var(--t-eyebrow);
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+.transition-step h5 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+.transition-step p {
+  font-size: 13px;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+@media (max-width: 1100px) { .transition-steps { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 640px)  { .transition-steps { grid-template-columns: 1fr 1fr; } }
+
+/* ============================================================
+   CLOSING
+============================================================ */
+.closing {
+  background: var(--bg);
+  padding: 18vh var(--pad);
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+}
+.closing::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80vw; max-width: 1000px;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(184,153,104,0.08), transparent 60%);
+  pointer-events: none;
+}
+.closing-inner {
+  max-width: 760px; margin: 0 auto;
+  position: relative; z-index: 2;
+}
+.closing-validity {
+  display: inline-flex;
+  align-items: center; gap: 12px;
+  padding: 14px 28px;
+  background: var(--text);
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: var(--t-eyebrow);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  margin-bottom: 36px;
+  border-radius: 100px;
+}
+.closing-validity::before {
+  content: ''; width: 6px; height: 6px; background: var(--gold-bright); border-radius: 50%;
+  box-shadow: 0 0 8px var(--gold);
+  animation: pulse 2s ease-in-out infinite;
+}
+.closing-line {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(28px, 3.4vw, 56px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 30px;
+}
+.closing-line em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--gold);
+}
+.signature {
+  margin-top: 70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.signature-logo {
+  height: 80px; width: auto;
+  margin-bottom: 30px;
+  opacity: 0.9;
+}
+.signature-rule {
+  width: 220px; height: 1px;
+  background: var(--text);
+  margin-bottom: 14px;
+}
+.signature .name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: -0.005em;
+}
+.signature .oab {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-mute);
+  letter-spacing: 0.2em;
+  margin-top: 8px;
+  text-transform: uppercase;
+}
+.signature .firm {
+  margin-top: 22px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--text-soft);
+}
+.signature .cities {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+.signature .contact {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--text-soft);
+}
+.closing-mp {
+  margin-top: 80px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--text-mute);
+  text-transform: uppercase;
+  font-style: italic;
+}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+.foot {
+  padding: 40px var(--pad);
+  background: var(--dark);
+  color: rgba(255,255,255,0.7);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 2;
+  position: relative;
+  flex-wrap: wrap;
+  gap: 20px;
+  border-radius: 0 0 var(--foot-corner, 0px) var(--foot-corner, 0px);
+}
+.foot-brand {
+  display: flex; align-items: center; gap: 14px;
+}
+.foot-brand img { height: 32px; opacity: 0.85; }
+.foot a { color: var(--gold-bright); }
+
+/* ============================================================
+   ORNAMENT divider
+============================================================ */
+.ornament {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px var(--pad);
+  background: var(--bg);
+  position: relative;
+  z-index: 6;
+  gap: 24px;
+}
+.ornament.is-dark { background: var(--dark); }
+.ornament.is-dark .ornament-rule { background: rgba(255,255,255,0.18); }
+.ornament.is-dark .ornament-mark { color: var(--gold-bright); }
+.ornament-rule {
+  flex: 0 1 200px;
+  height: 1px;
+  background: var(--line-strong);
+}
+.ornament-mark {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  color: var(--gold);
+  line-height: 1;
+  letter-spacing: 0.4em;
+  padding-left: 0.4em;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width: 720px) {
+  :root { --pad: 6vw; }
+  .hero-meta-top { padding-top: 80px; }
+  .section { padding: 10vh var(--pad); }
+  .s-tech .tech-stage { padding: 10vh 0 4vh; }
+  .differentials { grid-template-columns: 1fr; }
+  .office-grid { grid-template-columns: 1fr; }
+  .cosmic-art, .crosshair { display: none; }
+  .tech-pairs { width: 100%; }
+  .tech-pair { grid-template-columns: 1fr; }
+}
+
+/* PRINT styles — make it printable */
+@media print {
+  .nav, .toc-trigger, .grain, .dot-noise, .cosmic-art, .crosshair, .cursor,
+  .nav-progress, .tech-bg-canvas, .hero-marquee { display: none !important; }
+  body { background: #fff; }
+  .section, .s-tech, .closing, .foot { page-break-inside: avoid; padding: 6vh var(--pad); }
+  .section.is-dark, .s-tech { background: #fff; color: #000; }
+  .s-tech .tech-stage { position: static; height: auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- GRAIN -->
+<div class="grain" aria-hidden="true">
+  <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    <filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3"/><feColorMatrix values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0   0 0 0 0.5 0"/></filter>
+    <rect width="100%" height="100%" filter="url(#n)"/>
+  </svg>
+</div>
+
+<!-- DOT NOISE -->
+<div class="dot-noise" aria-hidden="true">
+  <svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">
+    <circle class="small" cx="120" cy="180" r="1.5"/><circle class="small" cx="240" cy="90" r="2"/>
+    <circle class="small" cx="380" cy="220" r="1"/><circle class="small" cx="510" cy="120" r="1.5"/>
+    <circle class="small" cx="640" cy="280" r="2"/><circle class="small" cx="780" cy="180" r="1"/>
+    <circle class="small" cx="880" cy="320" r="1.5"/><circle class="small" cx="140" cy="420" r="1"/>
+    <circle class="small" cx="320" cy="540" r="2"/><circle class="small" cx="450" cy="640" r="1.5"/>
+    <circle class="small" cx="580" cy="780" r="1"/><circle class="small" cx="720" cy="620" r="2"/>
+    <circle class="small" cx="860" cy="720" r="1.5"/><circle class="small" cx="60" cy="780" r="1"/>
+    <circle class="small" cx="210" cy="870" r="2"/><circle class="small" cx="350" cy="940" r="1"/>
+    <circle class="small" cx="540" cy="910" r="1.5"/><circle class="small" cx="710" cy="850" r="1"/>
+    <circle class="small" cx="890" cy="940" r="2"/><circle class="small" cx="40" cy="320" r="1.5"/>
+    <circle class="small" cx="950" cy="50" r="2"/><circle class="small" cx="50" cy="600" r="1"/>
+  </svg>
+</div>
+
+<!-- CROSSHAIR -->
+<div class="crosshair" aria-hidden="true">
+  <svg viewBox="0 0 1000 1000" preserveAspectRatio="none">
+    <line x1="500" y1="0" x2="500" y2="1000"/>
+    <line x1="0" y1="500" x2="1000" y2="500"/>
+    <text x="500" y="20" text-anchor="middle">N</text>
+    <text x="500" y="990" text-anchor="middle">S</text>
+    <text x="14" y="503">W</text>
+    <text x="986" y="503" text-anchor="end">E</text>
+  </svg>
+</div>
+
+<!-- COSMIC ART right -->
+<div class="cosmic-art is-right" aria-hidden="true">
+  <svg viewBox="-800 -800 1600 1600" preserveAspectRatio="xMidYMid meet">
+    <g data-layer="1"><circle class="ring ring-thin" r="760"/><circle class="ring ring-tick" r="740"/><circle class="ring ring-thin" r="680" stroke-dasharray="22 4"/></g>
+    <g data-layer="2"><circle class="ring ring-med" r="600"/><circle class="ring ring-dotted" r="560"/><circle class="planet" r="3.5" cx="600" cy="0"/></g>
+    <g data-layer="3"><circle class="ring ring-thin" r="480"/><circle class="ring ring-bold" r="430"/><circle class="ring ring-dashed" r="380"/><circle class="planet" r="4" cx="430" cy="0"/></g>
+    <g data-layer="4"><circle class="ring ring-med" r="320"/><circle class="ring ring-thin" r="280" stroke-dasharray="6 6"/><circle class="ring ring-dotted" r="240"/><circle class="planet" r="3" cx="320" cy="0"/></g>
+    <g data-layer="5"><circle class="ring ring-thin" r="180"/><circle class="ring ring-bold" r="140"/><circle class="ring ring-dotted" r="100"/><circle class="planet" r="4" cx="180" cy="0"/></g>
+    <circle r="3" fill="currentColor"/>
+    <circle r="16" fill="none" stroke="currentColor" stroke-width="0.5"/>
+  </svg>
+</div>
+
+<!-- COSMIC ART left smaller -->
+<div class="cosmic-art is-left" aria-hidden="true">
+  <svg viewBox="-500 -500 1000 1000" preserveAspectRatio="xMidYMid meet">
+    <g data-layer="1"><circle class="ring ring-thin" r="460"/><circle class="ring ring-tick" r="440"/></g>
+    <g data-layer="2"><circle class="ring ring-dotted" r="380"/><circle class="ring ring-med" r="360"/><circle class="planet" r="3" cx="360" cy="0"/></g>
+    <g data-layer="3"><circle class="ring ring-thin" r="290"/><circle class="ring ring-dashed" r="240"/></g>
+    <g data-layer="4"><circle class="ring ring-bold" r="180"/><circle class="ring ring-dotted" r="140"/><circle class="planet" r="3" cx="180" cy="0"/></g>
+    <g data-layer="5"><circle class="ring ring-med" r="80"/><circle class="ring ring-thin" r="50" stroke-dasharray="2 4"/><circle class="planet" r="3" cx="80" cy="0"/></g>
+    <circle r="2" fill="currentColor"/>
+  </svg>
+</div>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor">
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+</div>
+
+<!-- NAV PROGRESS -->
+<div class="nav-progress" id="navProgress"></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logos">
+    <img class="nav-logo nav-logo-vrp" src="assets/images/LOGO VRP 2024 - Preto Fundo Transparente.png" alt="Vidal Ribeiro Ponçano">
+    <span class="nav-divider"></span>
+    <img class="nav-logo nav-logo-pb" src="assets/images/parana-banco.png" alt="Paraná Banco">
+  </div>
+  <div class="nav-tag">
+    <span class="led"></span>
+    <span>Proposta · Confidencial</span>
+  </div>
+</nav>
+
+<!-- TOC TRIGGER (lateral fixo) -->
+<div class="toc-trigger" id="tocTrigger" aria-label="Sumário">
+  <span class="toc-dot" data-target="sec-hero" data-label="Capa"></span>
+  <span class="toc-dot" data-target="sec-sumario" data-label="I · Sumário Executivo"></span>
+  <span class="toc-dot" data-target="sec-escritorio" data-label="II · O Escritório"></span>
+  <span class="toc-dot" data-target="sec-objeto" data-label="III · Objeto"></span>
+  <span class="toc-dot" data-target="sec-escopo" data-label="IV · Escopo"></span>
+  <span class="toc-dot" data-target="sec-tech" data-label="V · Tecnologia Proprietária"></span>
+  <span class="toc-dot" data-target="sec-metodologia" data-label="VI · Metodologia"></span>
+  <span class="toc-dot" data-target="sec-economico" data-label="VII · Honorários"></span>
+  <span class="toc-dot" data-target="sec-closing" data-label="Encerramento"></span>
+</div>
+
+<!-- TOC PANEL (expandido) -->
+<div class="toc-panel" id="tocPanel" aria-hidden="true">
+  <button class="toc-close" id="tocClose" aria-label="Fechar sumário">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+  </button>
+  <div class="toc-panel-inner">
+    <div class="toc-panel-head">
+      <div>
+        <div class="lbl">Sumário</div>
+        <div class="ttl">Proposta · Paraná Banco S.A.</div>
+      </div>
+    </div>
+    <ul class="toc-list">
+      <li><a href="#sec-sumario"><span class="toc-no">I</span><span class="toc-title">Sumário Executivo</span><span class="toc-arrow">→</span></a></li>
+      <li><a href="#sec-escritorio"><span class="toc-no">II</span><span class="toc-title">O Escritório</span><span class="toc-arrow">→</span></a></li>
+      <li><a href="#sec-objeto"><span class="toc-no">III</span><span class="toc-title">Objeto da Proposta</span><span class="toc-arrow">→</span></a></li>
+      <li><a href="#sec-escopo"><span class="toc-no">IV</span><span class="toc-title">Escopo dos Serviços</span><span class="toc-arrow">→</span></a></li>
+      <li><a href="#sec-tech"><span class="toc-no">V</span><span class="toc-title">Tecnologia Proprietária</span><span class="toc-arrow">→</span></a></li>
+      <li><a href="#sec-metodologia"><span class="toc-no">VI</span><span class="toc-title">Metodologia e Governança</span><span class="toc-arrow">→</span></a></li>
+      <li><a href="#sec-economico"><span class="toc-no">VII</span><span class="toc-title">Honorários</span><span class="toc-arrow">→</span></a></li>
+      <li><a href="#sec-closing"><span class="toc-no">✦</span><span class="toc-title">Encerramento e Assinatura</span><span class="toc-arrow">→</span></a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============================================================
+     HERO (com logo grande + marquee)
+============================================================ -->
+<section class="hero" id="sec-hero">
+
+  <header class="hero-meta-top">
+    <div class="left"></div>
+    <div class="right">
+      <span>DOC. 20/05/2026</span>
+      <span class="gold-dash"></span>
+      <span>CURITIBA / PR</span>
+    </div>
+  </header>
+
+  <div class="hero-center">
+    <div>
+      <div class="hero-eyebrow">Proposta Comercial</div>
+      <h1 class="hero-headline" data-split>
+        Prestação de serviços <em>jurídicos</em> — centralização da carteira <em>PROCON</em> em âmbito nacional.
+      </h1>
+      <p class="hero-sub" data-reveal>
+        Um modelo em que a carteira PROCON deixa de ser centro de custo reativo e passa a operar como
+        instrumento de proteção patrimonial, com governança auditável, tecnologia proprietária e
+        inteligência preventiva.
+      </p>
+
+      <dl class="hero-recipient" data-reveal>
+        <dt>Destinatário</dt>
+        <dd>
+          Paraná Banco S.A.
+          <span class="small">A/C: Dra. Dyzianne Zanoni</span>
+        </dd>
+        <dt>Data</dt>
+        <dd>
+          Curitiba — 20 de maio de 2026
+          <span class="small">Validade de 30 (trinta) dias</span>
+        </dd>
+      </dl>
+    </div>
+
+    <div class="hero-logos">
+      <div class="logo-block logo-vrp">
+        <img src="assets/images/LOGO VRP 2024 - Preto Fundo Transparente.png" alt="Vidal Ribeiro Ponçano · Sociedade de Advogados">
+      </div>
+      <div class="logo-divider">
+        <span class="div-bar"></span>
+      </div>
+      <div class="logo-block logo-pb">
+        <img src="assets/images/parana-banco.png" alt="Paraná Banco S.A.">
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<div class="ornament" aria-hidden="true">
+  <span class="ornament-rule"></span>
+  <span class="ornament-mark">⌬</span>
+  <span class="ornament-rule"></span>
+</div>
+
+<!-- ============================================================
+     SUMÁRIO EXECUTIVO
+============================================================ -->
+<section class="section" id="sec-sumario" data-pebble>
+  <div class="section-inner">
+    <div data-reveal>
+      <span class="chapter-no">I · Sumário Executivo</span>
+      <div class="section-eyebrow">A tese central</div>
+      <h2 class="section-title">A carteira PROCON como <em>instrumento</em> de proteção patrimonial.</h2>
+    </div>
+
+    <div class="thesis" data-reveal>
+      <div class="thesis-label">Tese central</div>
+      <p class="thesis-text">
+        A carteira PROCON deixa de ser centro de custo reativo e passa a operar como
+        <strong>instrumento de proteção patrimonial</strong>, com governança auditável,
+        redução do passivo sancionatório e <strong>inteligência de dados que alimenta a
+        área de negócios do banco</strong> com diretrizes preventivas.
+      </p>
+    </div>
+
+    <!-- STATS counter row -->
+    <div class="exec-stats" data-reveal>
+      <div class="exec-stat">
+        <div class="stat-num" data-counter="39"><sup>+</sup></div>
+        <div class="stat-label">Anos de Trajetória</div>
+      </div>
+      <div class="exec-stat">
+        <div class="stat-num" data-counter="4"></div>
+        <div class="stat-label">Endereços Operacionais</div>
+      </div>
+      <div class="exec-stat">
+        <div class="stat-num" data-counter="3"></div>
+        <div class="stat-label">Estados — SP · MG · PR</div>
+      </div>
+      <div class="exec-stat">
+        <div class="stat-num" data-counter="500"><sup>+</sup></div>
+        <div class="stat-label">Demandas / mês previstas</div>
+      </div>
+    </div>
+
+    <div class="section-eyebrow" data-reveal style="margin-top: 60px;">Diferenciais competitivos</div>
+    <div class="differentials" data-reveal-stagger>
+      <article class="diff-card">
+        <span class="diff-num">01</span>
+        <div class="diff-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-7h6v7"/></svg>
+        </div>
+        <h3 class="diff-title">39 Anos de Trajetória</h3>
+        <p class="diff-desc">
+          Prática consolidada em direito bancário, responsabilidade civil e defesa de instituições financeiras
+          como linha permanente de atuação.
+        </p>
+      </article>
+      <article class="diff-card">
+        <span class="diff-num">02</span>
+        <div class="diff-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18M7 7l10 10M17 7L7 17"/></svg>
+        </div>
+        <h3 class="diff-title">Tecnologia Proprietária</h3>
+        <p class="diff-desc">
+          Direito operado com infraestrutura — a nova era da advocacia exige ferramentas que
+          nem sempre o mercado oferece.
+        </p>
+      </article>
+      <article class="diff-card">
+        <span class="diff-num">03</span>
+        <div class="diff-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
+        </div>
+        <h3 class="diff-title">Capilaridade Nacional</h3>
+        <p class="diff-desc">
+          4 endereços operacionais em 3 estados (SP, MG, PR) + modelo estruturado com governança
+          interna. Cobertura efetivamente nacional, sem repasse de custos de deslocamento.
+        </p>
+      </article>
+      <article class="diff-card">
+        <span class="diff-num">04</span>
+        <div class="diff-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3v18h18M7 14l4-4 4 4 5-7"/></svg>
+        </div>
+        <h3 class="diff-title">Governança Auditável</h3>
+        <p class="diff-desc">
+          Painel analítico em tempo real com dashboards, relatórios gerenciais mensais, mapeamento
+          preventivo de teses recorrentes e reuniões periódicas de governança.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ESCRITÓRIO
+============================================================ -->
+<section class="section is-warm" id="sec-escritorio" data-pebble>
+  <div class="section-inner">
+    <div data-reveal>
+      <span class="chapter-no">II · O Escritório</span>
+      <div class="section-eyebrow">Quatro pilares</div>
+      <h2 class="section-title">Experiência <em>jurídica</em> consolidada, estratégia, tecnologia aplicada e relação duradoura com o cliente.</h2>
+      <p class="section-lead">
+        Banca com 39 anos de atuação, organizada por áreas de especialidade e por carteiras dedicadas a
+        clientes institucionais de grande volume.
+      </p>
+    </div>
+
+    <div class="office-grid">
+      <div data-reveal>
+        <div class="section-eyebrow">Áreas de atuação relevantes</div>
+        <ul class="area-list">
+          <li>
+            <span class="area-name">Direito Bancário</span>
+            <span class="area-desc">Atuação consultiva, contenciosa e administrativa para instituições financeiras.</span>
+          </li>
+          <li>
+            <span class="area-name">Responsabilidade Civil</span>
+            <span class="area-desc">Defesa de bancos em demandas reparatórias: fraudes eletrônicas, falhas operacionais, relações de consumo.</span>
+          </li>
+          <li>
+            <span class="area-name">Direito do Consumidor</span>
+            <span class="area-desc">Prática dedicada a PROCONs, Senacon e Conselhos Recursais.</span>
+          </li>
+          <li>
+            <span class="area-name">Direito Contratual</span>
+            <span class="area-desc">Elaboração, revisão de instrumentos bancários e contestação de vícios em sede administrativa.</span>
+          </li>
+          <li>
+            <span class="area-name">Direito Digital</span>
+            <span class="area-desc">Tratamento de tipologias de fraude eletrônica, parcela crescente das reclamações contra instituições financeiras.</span>
+          </li>
+          <li>
+            <span class="area-name">Direito Trabalhista</span>
+            <span class="area-desc">Defesa de instituições financeiras em reclamatórias trabalhistas e demandas correlatas.</span>
+          </li>
+          <li>
+            <span class="area-name">Recuperação de Créditos</span>
+            <span class="area-desc">Cobrança judicial e extrajudicial de créditos inadimplentes, com estratégias de execução e negociação.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div data-reveal>
+        <div class="section-eyebrow">Capilaridade nacional</div>
+        <table class="sedes-table">
+          <thead>
+            <tr><th>Praça</th><th>Endereço</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Presidente Prudente · SP</td><td>R. Djalma Dutra, 650 — Vila Ocidental, CEP 19015-040</td></tr>
+            <tr><td>Uberlândia · MG</td><td>Av. Cesário Alvim, 3160, Sala 18, CEP 38400-696</td></tr>
+            <tr><td>Curitiba · PR (1)</td><td>R. Padre Anchieta, 2540, conj. 1702/1703</td></tr>
+            <tr><td>Curitiba · PR (2)</td><td>R. Getúlio Vargas, 3620, conj. 303</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     OBJETO + VOLUME
+============================================================ -->
+<section class="section is-warm" id="sec-objeto" data-pebble>
+  <div class="section-inner">
+    <div data-reveal>
+      <span class="chapter-no">III · Objeto da Proposta</span>
+      <div class="section-eyebrow">Escopo institucional</div>
+      <h2 class="section-title">Serviços jurídicos especializados em regime de <em>exclusividade</em> na matéria PROCON.</h2>
+    </div>
+
+    <div class="scope-grid">
+      <div data-reveal>
+        <ul class="bullet-list">
+          <li>Defesa administrativa integral perante PROCONs estaduais e municipais em todo o território nacional.</li>
+          <li>Atuação na plataforma Consumidor.gov.br (Senacon).</li>
+          <li>Interposição e acompanhamento de recursos administrativos junto aos Conselhos Recursais.</li>
+          <li>Ajuizamento e acompanhamento de ações anulatórias em primeira instância.</li>
+        </ul>
+      </div>
+      <div data-reveal>
+        <div class="volume-box">
+          <div>
+            <div class="v-label">Volume estimado</div>
+            <div class="v-value"><span data-counter="200">0</span>–<span data-counter="500">0</span></div>
+            <div class="v-unit">novas demandas mensais</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ESCOPO DETALHADO
+============================================================ -->
+<section class="section" id="sec-escopo" data-pebble>
+  <div class="section-inner">
+    <div data-reveal>
+      <span class="chapter-no">IV · Escopo dos Serviços</span>
+      <div class="section-eyebrow">Quatro frentes operacionais</div>
+      <h2 class="section-title">Cobertura integral do <em>ciclo administrativo</em>, do protocolo à decisão final.</h2>
+    </div>
+
+    <div class="scope-blocks">
+      <article class="scope-block" data-reveal>
+        <span class="sb-num">5.1</span>
+        <h3>PROCONs Estaduais e Municipais</h3>
+        <ul>
+          <li>Recepção, triagem e classificação de Cartas de Informações Preliminares, notificações e reclamações.</li>
+          <li>Solicitação de subsídios ao Paraná Banco com prazo definido em SLA.</li>
+          <li>Elaboração e protocolo de defesas tempestivas, com tese fundamentada em legislação, jurisprudência e precedentes do órgão.</li>
+          <li>Representação em audiências de conciliação (presenciais ou virtuais), inclusive audiências unas.</li>
+          <li>Análise de viabilidade e elaboração de propostas de acordo, dentro das alçadas do banco.</li>
+          <li>Recursos administrativos contra decisões sancionatórias.</li>
+          <li>Acompanhamento integral até o esgotamento da via administrativa.</li>
+        </ul>
+      </article>
+
+      <article class="scope-block" data-reveal>
+        <span class="sb-num">5.2</span>
+        <h3>Consumidor.gov.br (Senacon)</h3>
+        <p>Plataforma autocompositiva, sem poder sancionatório direto, mas cujos dados alimentam fiscalizações posteriores e a reputação institucional do banco.</p>
+        <ul>
+          <li>Recepção, triagem e resposta tempestiva.</li>
+          <li>Acompanhamento até encerramento, com classificação do desfecho.</li>
+          <li>Articulação com estratégia PROCON quando houver duplicidade de canais.</li>
+        </ul>
+      </article>
+
+      <article class="scope-block" data-reveal>
+        <span class="sb-num">5.3</span>
+        <h3>Ações Anulatórias</h3>
+        <ul>
+          <li>Parecer de viabilidade jurídica prévio, submetido ao banco para deliberação.</li>
+          <li>Petição inicial, tutela de urgência quando cabível, instrução probatória.</li>
+          <li>Acompanhamento integral em 1.ª instância (audiências, manifestações, razões finais).</li>
+          <li>2.ª instância e superiores: orçamento complementar.</li>
+        </ul>
+      </article>
+
+      <article class="scope-block" data-reveal>
+        <span class="sb-num">5.4</span>
+        <h3>Atividades Acessórias Incluídas</h3>
+        <ul>
+          <li>Cadastro e manutenção em sistema próprio de gestão, com acesso de leitura ao banco.</li>
+          <li>Relatórios gerenciais mensais consolidados + dashboards.</li>
+          <li>Reuniões periódicas de governança (mensais + extraordinárias sem custo).</li>
+          <li>Identificação proativa de teses recorrentes e planos preventivos.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TECNOLOGIA — DARK + CUBO 3D + sticky cross-fade
+============================================================ -->
+<div class="tech-wrap">
+<section class="s-tech" id="sec-tech">
+  <canvas class="tech-bg-canvas" id="techBgCanvas" aria-hidden="true"></canvas>
+  <div class="tech-glow"></div>
+  <div class="tech-scan"></div>
+
+  <div class="tech-container">
+    <div class="tech-stage">
+      <header class="tech-head">
+        <span class="tech-pill">Diferencial competitivo · Stack interna</span>
+        <h2 class="tech-title">
+          Onde outros <em>terceirizam,</em><br/>
+          <strong>nós desenvolvemos.</strong>
+        </h2>
+        <p class="tech-sub">
+          A operação está integrada ao <strong>CPJ 3C da Preâmbulo</strong>, com APIs que conectam a uma
+          <strong>camada tecnológica própria, desenvolvida internamente</strong>, dimensionada para os volumes
+          que efetivamente processa e ajustada às particularidades de cada cliente instituição financeira.
+        </p>
+      </header>
+
+      <div class="tech-pairs" id="techPairs">
+        <div class="tech-pair pair-1 is-active">
+          <article class="tech-card">
+            <div class="tech-card-num">01 · Custom</div>
+            <h3 class="tech-card-title">Tecnologia <em>sob demanda</em></h3>
+            <p class="tech-card-desc">
+              Desenvolvemos ferramentas próprias adaptadas a cada necessidade operacional.
+              Quando o mercado não oferece a solução adequada, construímos internamente.
+            </p>
+            <div class="tech-card-tags">
+              <span class="tech-tag">Sob medida</span>
+              <span class="tech-tag">Custom-built</span>
+            </div>
+          </article>
+          <article class="tech-card">
+            <div class="tech-card-num">02 · Robôs</div>
+            <h3 class="tech-card-title">Robôs de <em>automação</em></h3>
+            <p class="tech-card-desc">
+              Automatizam tarefas repetitivas e padronizáveis, liberando tempo humano para
+              atuação estratégica e ganho de escala operacional.
+            </p>
+            <div class="tech-card-tags">
+              <span class="tech-tag">RPA</span>
+              <span class="tech-tag">Headless</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="tech-pair pair-2">
+          <article class="tech-card">
+            <div class="tech-card-num">03 · Robôs</div>
+            <h3 class="tech-card-title">Automação de <em>protocolo</em></h3>
+            <p class="tech-card-desc">
+              Submissão automatizada de peças nos PROCONs e Consumidor.gov.br. Controle de prazos
+              com alertas escalonados e prevenção de revelia.
+            </p>
+            <div class="tech-card-tags">
+              <span class="tech-tag">Headless</span>
+              <span class="tech-tag">SLA</span>
+            </div>
+          </article>
+          <article class="tech-card">
+            <div class="tech-card-num">04 · Analytics</div>
+            <h3 class="tech-card-title">Análise <em>preditiva</em></h3>
+            <p class="tech-card-desc">
+              Cruzamento histórico do órgão × tipologia × tese = recomendação assistida da melhor
+              linha de defesa, com dashboard em tempo real para o banco.
+            </p>
+            <div class="tech-card-tags">
+              <span class="tech-tag">Dashboard</span>
+              <span class="tech-tag">Predictive</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+    <div class="tech-stage-spacer" aria-hidden="true"></div>
+
+    <!-- AFTER sticky: o conteúdo seguinte aparece após o spacer -->
+    <div class="tech-after">
+      <span class="chapter-no" style="color: rgba(255,255,255,0.55); border-color: rgba(255,255,255,0.18); background: rgba(255,255,255,0.04);" data-reveal>V · Tecnologia Proprietária</span>
+
+      <div class="tech-statement" data-reveal>
+        <div class="ts-eyebrow">Por que isso importa</div>
+        <p class="ts-line">
+          Não <em>contratamos</em> tecnologia para advogar.<br/>
+          <strong>Nós produzimos tecnologia</strong> para advocacia <em>assertiva</em>.
+        </p>
+        <div class="ts-foot">
+          <span>· Engenharia interna</span>
+          <span>· Modelos próprios</span>
+          <span>· Iteração contínua</span>
+          <span>· Sob medida</span>
+        </div>
+      </div>
+
+      <div data-reveal>
+        <div class="section-eyebrow" style="color: var(--gold-bright); margin-bottom: 30px;">Rotinas — Sistemas + Robôs + IA</div>
+      </div>
+      <div class="tech-routines" data-reveal-stagger>
+        <article class="tech-routine">
+          <svg class="tr-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <h5>Controle de prazos</h5>
+          <p>Identificação automatizada, alertas escalonados, prevenção de revelia.</p>
+        </article>
+        <article class="tech-routine">
+          <svg class="tr-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3v18h18M7 14l4-4 4 4 5-7"/></svg>
+          <h5>Dashboard analítico</h5>
+          <p>Painel em tempo real com filtros por órgão, tese, fase, prazo e responsável.</p>
+        </article>
+        <article class="tech-routine">
+          <svg class="tr-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 14h5"/></svg>
+          <h5>Automação de protocolo</h5>
+          <p>Submissão automatizada nos PROCONs e Consumidor.gov.br.</p>
+        </article>
+        <article class="tech-routine">
+          <svg class="tr-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M5.6 18.4l2-2M16.4 7.6l2-2"/></svg>
+          <h5>Análise preditiva</h5>
+          <p>Histórico órgão × tipologia × tese = recomendação assistida da melhor defesa.</p>
+        </article>
+      </div>
+
+      <div class="tech-lgpd" data-reveal>
+        <div class="tl-label">Governança humana e LGPD</div>
+        <p>
+          Todos os processos otimizados com IA passam por <strong style="color: var(--gold-bright);">revisão obrigatória
+          por núcleo gestor e controladoria</strong>. O tratamento de dados observa integralmente a LGPD
+          (Lei 13.709/2018).
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="ornament is-dark" aria-hidden="true">
+  <span class="ornament-rule"></span>
+  <span class="ornament-mark">⌬</span>
+  <span class="ornament-rule"></span>
+</div>
+
+<!-- ============================================================
+     METODOLOGIA
+============================================================ -->
+<section class="section" id="sec-metodologia" data-pebble>
+  <div class="section-inner">
+    <div data-reveal>
+      <span class="chapter-no">VI · Metodologia e Governança</span>
+      <div class="section-eyebrow">Ciclo operacional</div>
+      <h2 class="section-title">Sete etapas, do recebimento à <em>governança</em>.</h2>
+    </div>
+
+    <div class="flow" data-reveal-stagger>
+      <div class="flow-step"><div class="fs-num">01</div><div class="fs-title">Recepção</div><div class="fs-desc">Cadastro com classificação assistida por IA.</div></div>
+      <div class="flow-step"><div class="fs-num">02</div><div class="fs-title">Subsídios</div><div class="fs-desc">Solicitação ao banco com SLA recíproco.</div></div>
+      <div class="flow-step"><div class="fs-num">03</div><div class="fs-title">Elaboração</div><div class="fs-desc">Identificação de tese adequada, suporte por IA + validação por coordenador.</div></div>
+      <div class="flow-step"><div class="fs-num">04</div><div class="fs-title">Protocolo</div><div class="fs-desc">Automatizado, com registro e atualização do painel do cliente.</div></div>
+      <div class="flow-step"><div class="fs-num">05</div><div class="fs-title">Acompanhamento</div><div class="fs-desc">Publicações, alertas de prazo e atualização da estratégia.</div></div>
+      <div class="flow-step"><div class="fs-num">06</div><div class="fs-title">Compliance</div><div class="fs-desc">Atividades em permanente submissão às regras de conformidade.</div></div>
+      <div class="flow-step"><div class="fs-num">07</div><div class="fs-title">Governança</div><div class="fs-desc">Garantir alinhamento, disciplina e coerência para que cada processo, cada pessoa e cada decisão sustentem o compromisso do escritório.</div></div>
+    </div>
+
+    <div data-reveal style="margin-top: 60px;">
+      <div class="section-eyebrow">Governança com o cliente</div>
+      <ul class="governance-list">
+        <li><strong>Sócio responsável dedicado</strong> <span>Ponto focal estratégico junto ao Paraná Banco.</span></li>
+        <li><strong>Coordenador de carteira</strong> <span>Gestão operacional cotidiana.</span></li>
+        <li><strong>Reunião mensal de governança</strong> <span>Indicadores, processos críticos, teses recorrentes, ações preventivas.</span></li>
+        <li><strong>Reuniões extraordinárias</strong> <span>Sob demanda, sem custo adicional.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ECONÔMICO
+============================================================ -->
+<section class="section" id="sec-economico" data-pebble>
+  <div class="section-inner">
+    <div data-reveal>
+      <span class="chapter-no">VII · Honorários</span>
+      <div class="section-eyebrow">Tabela de honorários por ato</div>
+      <h2 class="section-title">Valores <em>unitários</em> por ato praticado.</h2>
+    </div>
+
+    <div data-reveal style="margin-top: 40px;">
+      <table class="fees">
+        <thead><tr><th>Ato praticado</th><th>Valor (R$)</th></tr></thead>
+        <tbody>
+          <tr><td>Defesa administrativa em PROCON</td><td>65,00</td></tr>
+          <tr><td>Audiência de conciliação (presencial ou virtual)</td><td>165,00</td></tr>
+          <tr><td>Recurso administrativo</td><td>200,00</td></tr>
+          <tr><td>Ação anulatória (propositura → sentença em 1.ª instância)</td><td>1.600,00</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CLOSING
+============================================================ -->
+<section class="closing" id="sec-closing" data-pebble>
+  <div class="closing-inner">
+    <div data-reveal>
+      <div class="closing-validity">Validade · 30 (trinta) dias</div>
+      <p style="font-family: var(--font-sans); font-weight: 400; font-size: var(--t-body-lg); color: var(--text); max-width: 60ch; margin: 48px auto 40px; line-height: 1.6;">
+        O escritório se coloca à disposição para reunião presencial de apresentação da metodologia,
+        da equipe, da camada tecnológica e de todos os elementos desta proposta.
+      </p>
+    </div>
+
+    <div class="signature" data-reveal>
+      <img class="signature-logo" src="assets/images/LOGO VRP 2024 - Preto Fundo Transparente.png" alt="Vidal Ribeiro Ponçano">
+      <div class="signature-rule"></div>
+      <div class="name">Vidal Ribeiro Ponçano</div>
+      <div class="oab">OAB/SP n.º 91.473 · OAB/PR n.º 71.710 · OAB/MG n.º 152.119</div>
+      <div class="firm">Vidal Ribeiro Ponçano Sociedade de Advogados</div>
+      <div class="cities">Presidente Prudente / SP · Uberlândia / MG · Curitiba / PR</div>
+      <div class="contact">diretoria@vidalrp.adv.br · www.vidalrp.adv.br</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="foot-brand">
+    <img src="assets/images/LOGO_VRP_so_logo_BRANCO_transparente.png" alt="VRP">
+    <span>VRP · Proposta Comercial · Paraná Banco S.A.</span>
+  </div>
+  <span>Confidencial · <a href="https://vidalrp.adv.br" target="_blank" rel="noopener">vidalrp.adv.br</a></span>
+</footer>
+
+<script>
+/* =================================================================
+   PROPOSTA — Lenis + GSAP + Three.js cubo + TOC + pebble recuo
+   ================================================================= */
+(function () {
+  'use strict';
+  const root = document.documentElement;
+
+  /* ---------------- LENIS SMOOTH SCROLL ---------------- */
+  let lenis = null;
+  if (window.Lenis) {
+    lenis = new Lenis({
+      duration: 1.1,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      smoothTouch: false
+    });
+    function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+    if (window.gsap && window.ScrollTrigger) {
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((time) => lenis.raf(time * 1000));
+      gsap.ticker.lagSmoothing(0);
+    }
+  }
+  window.scrollToTarget = (id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (lenis) lenis.scrollTo(el, { offset: -20, duration: 1.4 });
+    else el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  /* ---------------- SPLIT lines for hero title ---------------- */
+  document.querySelectorAll('[data-split]').forEach(el => {
+    const text = el.innerHTML;
+    // Wrap each word in a span for stagger
+    const words = text.split(/(\s+|<[^>]+>)/);
+    let html = '';
+    let i = 0;
+    words.forEach(w => {
+      if (!w.trim()) { html += w; return; }
+      if (w.startsWith('<')) { html += w; return; }
+      const delay = i * 0.06;
+      html += `<span class="split-line" style="--d:${delay}s"><span class="split-inner">${w}</span></span>`;
+      i++;
+    });
+    el.innerHTML = html;
+  });
+
+  /* ---------------- REVEAL ON SCROLL ---------------- */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        en.target.classList.add('is-in');
+        if (en.target.matches('[data-counter]')) animateCounter(en.target);
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('[data-reveal], [data-reveal-stagger], [data-split], [data-counter]').forEach(el => {
+    io.observe(el);
+    if (el.matches('[data-split]')) {
+      // Trigger split-line is-in inside
+      const inner = el.querySelectorAll('.split-line');
+      const split_io = new IntersectionObserver((entries) => {
+        entries.forEach(en => {
+          if (en.isIntersecting) {
+            inner.forEach(l => l.classList.add('is-in'));
+            split_io.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.2 });
+      split_io.observe(el);
+    }
+  });
+
+  /* ---------------- COUNTER ANIMATION ---------------- */
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.counter, 10);
+    if (!target || isNaN(target)) return;
+    const sup = el.querySelector('sup');
+    const startTime = performance.now();
+    const duration = 1400;
+    const fmt = (n) => n.toLocaleString('pt-BR');
+    function step(now) {
+      const t = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(2, -10 * t);
+      const value = t >= 1 ? target : Math.round(eased * target);
+      el.firstChild ? (el.firstChild.nodeType === 3 ? el.firstChild.textContent = fmt(value) : el.insertBefore(document.createTextNode(fmt(value)), el.firstChild)) : el.textContent = fmt(value);
+      if (sup && !el.contains(sup)) el.appendChild(sup);
+      if (t < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  // Trigger counters in the volume box (which contain spans)
+  document.querySelectorAll('.volume-box [data-counter]').forEach(sp => {
+    const _io = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          const target = parseInt(sp.dataset.counter, 10);
+          let cur = 0;
+          const dur = 1400;
+          const start = performance.now();
+          (function loop(now) {
+            const t = Math.min((now - start) / dur, 1);
+            const e = 1 - Math.pow(2, -10 * t);
+            sp.textContent = Math.floor(e * target).toString();
+            if (t < 1) requestAnimationFrame(loop);
+            else sp.textContent = target.toString();
+          })(start);
+          _io.unobserve(sp);
+        }
+      });
+    }, { threshold: 0.4 });
+    _io.observe(sp);
+  });
+
+  /* ---------------- PROGRESS BAR + TOC active highlight ---------------- */
+  const progress = document.getElementById('navProgress');
+  const tocTrigger = document.getElementById('tocTrigger');
+  const tocDots = tocTrigger ? Array.from(tocTrigger.querySelectorAll('.toc-dot')) : [];
+  const sectionIds = tocDots.map(d => d.dataset.target);
+  const sectionEls = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
+
+  let sectionRanges = [];
+  function recomputeRanges() {
+    sectionRanges = sectionEls.map(el => {
+      const r = el.getBoundingClientRect();
+      return { id: el.id, top: r.top + window.scrollY, bottom: r.top + window.scrollY + r.height };
+    });
+  }
+  recomputeRanges();
+  window.addEventListener('resize', recomputeRanges);
+
+  function updateProgress() {
+    const sc = window.scrollY;
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    const p = h > 0 ? Math.min(1, sc / h) : 0;
+    if (progress) progress.style.width = (p * 100) + '%';
+
+    // TOC active dot
+    const mid = sc + window.innerHeight * 0.4;
+    let activeIdx = 0;
+    for (let i = 0; i < sectionRanges.length; i++) {
+      if (sectionRanges[i].top <= mid) activeIdx = i;
+    }
+    tocDots.forEach((d, i) => d.classList.toggle('is-active', i === activeIdx));
+
+    // TOC dark mode (when active section is dark — tech)
+    if (sectionRanges[activeIdx] && sectionRanges[activeIdx].id === 'sec-tech') {
+      tocTrigger.classList.add('is-dark');
+    } else {
+      tocTrigger.classList.remove('is-dark');
+    }
+
+    // Show TOC after first scroll
+    if (sc > 100 && !document.body.classList.contains('toc-ready')) {
+      document.body.classList.add('toc-ready');
+    }
+
+    // Nav scrolled state: ativa logos fixas no header após sair do hero
+    const heroEl = document.querySelector('.hero');
+    const navEl = document.querySelector('.nav');
+    if (heroEl && navEl) {
+      const heroBottom = heroEl.getBoundingClientRect().bottom;
+      if (heroBottom < 80) navEl.classList.add('is-scrolled');
+      else navEl.classList.remove('is-scrolled');
+    }
+  }
+  updateProgress();
+  window.addEventListener('scroll', updateProgress, { passive: true });
+
+  // TOC click navigation
+  tocDots.forEach(d => {
+    d.addEventListener('click', () => scrollToTarget(d.dataset.target));
+  });
+
+  // TOC panel
+  const tocPanel = document.getElementById('tocPanel');
+  const tocClose = document.getElementById('tocClose');
+  tocTrigger.addEventListener('dblclick', () => tocPanel.classList.add('is-open'));
+  tocClose.addEventListener('click', () => tocPanel.classList.remove('is-open'));
+  tocPanel.addEventListener('click', (e) => {
+    if (e.target === tocPanel) tocPanel.classList.remove('is-open');
+  });
+  tocPanel.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const id = a.getAttribute('href').slice(1);
+      tocPanel.classList.remove('is-open');
+      setTimeout(() => scrollToTarget(id), 200);
+    });
+  });
+
+  /* ---------------- CUSTOM CURSOR ---------------- */
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (canHover) {
+    root.classList.add('has-cursor');
+    const cursor = document.getElementById('cursor');
+    let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+    let cx = mx, cy = my;
+    window.addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; });
+    function loop() {
+      cx += (mx - cx) * 0.18;
+      cy += (my - cy) * 0.18;
+      if (cursor) cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+      requestAnimationFrame(loop);
+    }
+    loop();
+    document.querySelectorAll('a, button, .diff-card, .scope-block, .tech-routine, .toc-dot, .toc-trigger, .transition-step').forEach(el => {
+      el.addEventListener('mouseenter', () => root.classList.add('cursor-hover'));
+      el.addEventListener('mouseleave', () => root.classList.remove('cursor-hover'));
+    });
+  }
+
+  /* ---------------- GSAP — pebble recuo entre seções ---------------- */
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Sticky cross-fade dos pares tech
+    const pairs = document.querySelectorAll('.tech-pair');
+    if (pairs.length >= 2) {
+      ScrollTrigger.create({
+        trigger: '.tech-stage-spacer',
+        start: 'top center',
+        end: 'bottom center',
+        onUpdate: (self) => {
+          const p = self.progress;
+          if (p < 0.08) {
+            pairs[0].classList.add('is-active');
+            pairs[1].classList.remove('is-active');
+          } else {
+            pairs[0].classList.remove('is-active');
+            pairs[1].classList.add('is-active');
+          }
+        }
+      });
+    }
+
+    // Fade-out do conteúdo sticky (head+pairs) quando o .tech-after entra
+    // Evita ghosting de texto da stage atrás do .tech-statement
+    if (document.querySelector('.tech-after')) {
+      gsap.fromTo(['.tech-head', '.tech-pairs'],
+        { opacity: 1 },
+        {
+          opacity: 0,
+          scrollTrigger: {
+            trigger: '.tech-after',
+            start: 'top 85%',
+            end: 'top 35%',
+            scrub: 0.6
+          }
+        }
+      );
+    }
+
+    // Hero parallax
+    gsap.to('.hero-headline', {
+      y: -40, opacity: 0.4,
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.5 }
+    });
+    gsap.to('.hero-logo-mark', {
+      y: 60, rotate: 8, opacity: 0.5,
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.5 }
+    });
+
+    gsap.to('.cosmic-art.is-right', {
+      rotate: 30,
+      scrollTrigger: { trigger: 'body', start: 'top top', end: 'bottom top', scrub: 1 }
+    });
+
+    // Tech statement scale-in
+    gsap.from('.tech-statement .ts-line', {
+      scale: 0.92, opacity: 0,
+      duration: 1.4, ease: 'power3.out',
+      scrollTrigger: { trigger: '.tech-statement', start: 'top 80%' }
+    });
+  }
+
+  /* =================================================================
+     THREE.JS — CUBO 3D de mini cubos (3x3x3) na seção tecnologia
+     ================================================================= */
+  function initTechCube() {
+    if (!window.THREE) return;
+    const canvas = document.getElementById('techBgCanvas');
+    if (!canvas) return;
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    let W = canvas.clientWidth, H = canvas.clientHeight;
+    renderer.setSize(W, H, false);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(35, W / H, 0.1, 100);
+    camera.position.set(0, 0, 16);
+
+    // Lights
+    const amb = new THREE.AmbientLight(0xffffff, 0.42);
+    scene.add(amb);
+    const key = new THREE.DirectionalLight(0xffffff, 0.95);
+    key.position.set(5, 6, 7);
+    scene.add(key);
+    const fillCyan = new THREE.PointLight(0x3DCD78, 0.7, 30);
+    fillCyan.position.set(-8, -4, 5);
+    scene.add(fillCyan);
+    const fillGold = new THREE.PointLight(0x4763F5, 0.7, 30);
+    fillGold.position.set(8, 4, 5);
+    scene.add(fillGold);
+
+    // Group of cubes — 4×4×4 = 64 mini cubos
+    const group = new THREE.Group();
+    scene.add(group);
+
+    const SIZE = 4;          // 4x4x4
+    const CUBE_SIZE = 0.78;  // tamanho do mini cubo
+    const SPACING = 0.92;    // espaçamento
+    const offset = ((SIZE - 1) * SPACING) / 2;
+
+    // Logo texture (VR monogram) — desenhado em canvas
+    const logoCanvas = document.createElement('canvas');
+    logoCanvas.width = logoCanvas.height = 256;
+    const lc = logoCanvas.getContext('2d');
+    lc.fillStyle = 'transparent';
+    lc.fillRect(0, 0, 256, 256);
+    lc.fillStyle = '#3DCD78';
+    lc.font = 'bold 130px "Plus Jakarta Sans", sans-serif';
+    lc.textAlign = 'center';
+    lc.textBaseline = 'middle';
+    lc.fillText('VR', 128, 138);
+    const logoTex = new THREE.CanvasTexture(logoCanvas);
+    logoTex.minFilter = THREE.LinearFilter;
+    logoTex.magFilter = THREE.LinearFilter;
+
+    const cubes = [];
+
+    // Edges helper material
+    const edgeMat = new THREE.LineBasicMaterial({ color: 0x4763F5, transparent: true, opacity: 0.55 });
+
+    for (let x = 0; x < SIZE; x++) {
+      for (let y = 0; y < SIZE; y++) {
+        for (let z = 0; z < SIZE; z++) {
+          // 6 face materials — face frontal recebe logo
+          const matFront = new THREE.MeshPhysicalMaterial({
+            color: 0x111111,
+            map: logoTex,
+            roughness: 0.42, metalness: 0.6,
+            transparent: true, opacity: 0.92,
+            clearcoat: 0.8, clearcoatRoughness: 0.2
+          });
+          const matSide = new THREE.MeshPhysicalMaterial({
+            color: 0x1a1a1a,
+            roughness: 0.5, metalness: 0.7,
+            transparent: true, opacity: 0.85,
+            clearcoat: 0.5
+          });
+          const mats = [matSide.clone(), matSide.clone(), matSide.clone(), matSide.clone(), matFront, matSide.clone()];
+
+          const geo = new THREE.BoxGeometry(CUBE_SIZE, CUBE_SIZE, CUBE_SIZE);
+          const cube = new THREE.Mesh(geo, mats);
+          cube.position.set(
+            x * SPACING - offset,
+            y * SPACING - offset,
+            z * SPACING - offset
+          );
+          // edges
+          const edges = new THREE.LineSegments(
+            new THREE.EdgesGeometry(geo),
+            edgeMat
+          );
+          cube.add(edges);
+          cube.userData = {
+            basePos: cube.position.clone(),
+            sphereTarget: new THREE.Vector3(),
+            burst: { x: 0, y: 0, z: 0 }
+          };
+          group.add(cube);
+          cubes.push(cube);
+        }
+      }
+    }
+
+    // Fibonacci sphere targets (for "explosion" phase)
+    const N = cubes.length;
+    const radius = 4.6;
+    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+    cubes.forEach((c, i) => {
+      const yy = 1 - (i / (N - 1)) * 2;
+      const r = Math.sqrt(1 - yy * yy);
+      const theta = goldenAngle * i;
+      c.userData.sphereTarget.set(
+        Math.cos(theta) * r * radius,
+        yy * radius,
+        Math.sin(theta) * r * radius
+      );
+    });
+
+    // Mouse parallax
+    const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+    canvas.parentElement.addEventListener('mousemove', (e) => {
+      const r = canvas.parentElement.getBoundingClientRect();
+      mouse.tx = ((e.clientX - r.left) / r.width - 0.5);
+      mouse.ty = -((e.clientY - r.top) / r.height - 0.5);
+    });
+
+    // Scroll progress for the tech section drives the morph
+    let scrollProg = 0;
+    function updateScrollProg() {
+      const tech = document.getElementById('sec-tech');
+      if (!tech) return;
+      const r = tech.getBoundingClientRect();
+      const total = r.height - window.innerHeight;
+      const scrolled = -r.top;
+      scrollProg = Math.max(0, Math.min(1, scrolled / total));
+    }
+    window.addEventListener('scroll', updateScrollProg, { passive: true });
+    updateScrollProg();
+
+    function resize() {
+      W = canvas.clientWidth; H = canvas.clientHeight;
+      renderer.setSize(W, H, false);
+      camera.aspect = W / H;
+      camera.updateProjectionMatrix();
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    const start = performance.now();
+    function tick() {
+      const t = (performance.now() - start) / 1000;
+      mouse.x += (mouse.tx - mouse.x) * 0.06;
+      mouse.y += (mouse.ty - mouse.y) * 0.06;
+
+      // Base rotation + mouse parallax
+      group.rotation.y = t * 0.18 + mouse.x * 0.6;
+      group.rotation.x = Math.sin(t * 0.22) * 0.15 + mouse.y * 0.4;
+
+      // Phase: 0 = compact cube, 1 = exploded sphere
+      // Mix two phases driven by scroll: 0–0.5 cube tighten, 0.5–1 sphere explode
+      const phaseSphere = Math.max(0, Math.min(1, (scrollProg - 0.35) / 0.55));
+      const sphereEased = phaseSphere * phaseSphere * (3 - 2 * phaseSphere);
+
+      cubes.forEach((c, i) => {
+        const bx = c.userData.basePos.x;
+        const by = c.userData.basePos.y;
+        const bz = c.userData.basePos.z;
+        const sx = c.userData.sphereTarget.x;
+        const sy = c.userData.sphereTarget.y;
+        const sz = c.userData.sphereTarget.z;
+
+        // Wave breathing
+        const breath = Math.sin(t * 1.2 + (bx + by + bz) * 0.6) * 0.05 * (1 - sphereEased);
+
+        c.position.x = bx * (1 - sphereEased) + sx * sphereEased + breath;
+        c.position.y = by * (1 - sphereEased) + sy * sphereEased + breath;
+        c.position.z = bz * (1 - sphereEased) + sz * sphereEased;
+
+        // Rotate individual cubes during sphere phase
+        c.rotation.x = sphereEased * (Math.sin(t * 0.6 + i) * 0.6);
+        c.rotation.y = sphereEased * (Math.cos(t * 0.5 + i * 0.3) * 0.6);
+      });
+
+      // Camera dolly per scroll
+      camera.position.z = 16 - scrollProg * 4;
+      camera.lookAt(0, 0, 0);
+
+      renderer.render(scene, camera);
+      requestAnimationFrame(tick);
+    }
+    tick();
+  }
+  if (window.THREE) initTechCube();
+
+})();
+</script>
+</body>
+</html>
